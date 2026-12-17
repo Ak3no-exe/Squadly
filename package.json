@@ -1,16 +1,20 @@
 {
-  "name": "gametrack-mcp",
+  "name": "gametrack",
   "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "main": "server.js",
+  "description": "GameTrack",
+  "author": "MB",
+  "main": "main.js",
   "scripts": {
-    "start": "node server.js",
-    "start:http": "node server.js --http"
+    "start": "electron .",
+    "build": "electron-builder --win --publish never"
   },
-  "engines": { "node": ">=18" },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0",
-    "zod": "^3.23.8"
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mb.gametrack",
+    "productName": "GameTrack",
+    "win": { "target": ["nsis", "portable"] }
   }
 }
